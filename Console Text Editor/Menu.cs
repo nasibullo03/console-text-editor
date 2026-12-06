@@ -25,13 +25,12 @@ namespace Console_Text_Editor
                 PrintColorText($"E", ConsoleColor.Yellow);
                 PrintColorText($" - открыть и редактировать файл\n");
                 PrintColorText($"I", ConsoleColor.Yellow);
-                PrintColorText($" - выпольнить индексатсию файлов по ключевым словам\n");
+                PrintColorText($" - выполнить индексацию файлов по ключевым словам\n");
                 PrintColorText("-> ", ConsoleColor.Green);
                 DefaultConsoleColor();
             }
             public static void Menu_OpenFile()
             {
-                string path;
                 List<char> pathChar = new();
                 PrintColorText("Введите путь к файлу.\n", ConsoleColor.Green);
                 PrintColorText("Например:", ConsoleColor.Yellow);
@@ -48,7 +47,7 @@ namespace Console_Text_Editor
                     Console.Write(' ');
                 }
                 Console.SetCursorPosition(0, Console.WindowHeight - 1);
-                Console.Write("ENTER - подтвердит | F8 - назад");
+                Console.Write("ENTER - подтвердить | F8 - назад");
                 Console.SetCursorPosition(6, 2);
                 DefaultConsoleColor();
                 Console.Write(Environment.GetFolderPath(Environment.SpecialFolder.Personal));
@@ -344,7 +343,10 @@ namespace Console_Text_Editor
         }
         public static void Clear()
         {
-            Console.Clear();
+            if (!Console.IsOutputRedirected)
+            {
+                Console.Clear();
+            }
             DefaultConsoleColor();
         }
         #endregion
